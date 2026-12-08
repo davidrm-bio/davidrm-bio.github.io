@@ -1,0 +1,23 @@
+{% if site.education.size > 0 %}
+<section class="section" id="education">
+  <div class="wrap">
+    <h2>{{ site.sections.education_title }}</h2>
+    <ul class="timeline">
+      {% assign education_reversed = site.education | reverse %}
+      {% for item in education_reversed %}
+      <li>
+        <div class="logos">
+          {% for logo in item.logos %}<img src="{{ logo | relative_url }}" alt="" loading="lazy" width="48" height="48">{% endfor %}
+        </div>
+        <div>
+          <h3>{{ item.institution }}</h3>
+          <p class="period">{{ item.period }}</p>
+          <p>{{ item.degree }}</p>
+          {% if item.content != blank %}<div class="muted">{{ item.content | markdownify }}</div>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}

@@ -1,0 +1,36 @@
+{% if site.publications.size > 0 %}
+<section class="section" id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>{{ site.sections.research_title }}</h2>
+        {% if site.sections.research_subtitle != blank %}<p class="section-sub">{{ site.sections.research_subtitle }}</p>{% endif %}
+      </div>
+      {% if site.sections.research_more_url != blank %}
+      <a class="text-link" href="{{ site.sections.research_more_url }}" target="_blank" rel="noopener">{{ site.sections.research_more_label | default: "View all" }}</a>
+      {% endif %}
+    </div>
+
+    <div class="pub-list">
+      {% for pub in site.publications %}
+      <article class="pub">
+        {% if pub.image != blank %}
+        <img class="pub-img" src="{{ pub.image | relative_url }}" alt="{{ pub.image_alt }}" loading="lazy" width="320" height="200">
+        {% endif %}
+        <div class="pub-body">
+          <h3>{{ pub.title }}</h3>
+          <p class="pub-authors">{{ pub.authors | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+          <p class="pub-venue">{{ pub.venue }}{% if pub.year != blank %} &middot; {{ pub.year }}{% endif %}</p>
+          {% if pub.content != blank %}<div class="pub-summary">{{ pub.content | markdownify }}</div>{% endif %}
+          {% if pub.links.size > 0 %}
+          <p class="pub-links">
+            {% for l in pub.links %}{% if l.url != blank %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endif %}{% endfor %}
+          </p>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

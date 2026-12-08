@@ -1,0 +1,106 @@
+title: "David Rodriguez Morales"
+description: "Bioinformatics PhD Candidate working with scRNAseq and Spatial transcriptomics"
+lang: en
+locale: en_GB
+author: "David Rodriguez Morales"
+email: "rodriguezmorales@med.uni-frankfurt.de"
+
+
+url: "https://davidrm-bio.github.io"
+baseurl: ""
+
+image: /assets/images/cover.png      # link-preview image, 1200x630
+theme_color: "#0b1014"
+
+twitter:
+  username: ""
+social:
+  name: "Your Name"
+  links: []
+
+# ---------------------------------------------------------------
+# Profile: shown in the header, hero, contact dialog and footer
+# ---------------------------------------------------------------
+profile:
+  name: "David Rodriguez Morales"
+  role: "PhD Candidate | Bioinformatics"
+  photo: /assets/images/Profile.jpeg
+  resume: ""                          # e.g. /assets/resume.pdf (empty hides the button)
+  footer_text: "David Rodriguez Morales"
+
+  # Buttons in the hero and contact dialog. Entries with an empty url are skipped.
+  links:
+    - label: "GitHub"
+      url: "https://github.com/davidrm-bio"
+    - label: "LinkedIn"
+      url: "https://www.linkedin.com/in/david-rodriguez-morales"
+    - label: "Scholar"
+      url: "https://scholar.google.com/citations?user=hgLBPRgAAAAJ&hl=de&oi=ao"
+    - label: "Email"
+      url: "mailto:rodriguezmorales@med.uni-frankfurt.de"
+
+  contact:
+    heading: "Get in touch"
+    subheading: "PhD candidate in Bioinformatics"
+    status: "If I don't answer within 2 days try contacting me through mail directly"
+    email: "rodriguezmorales@med.uni-frankfurt.de"
+    # Formspree (or similar) endpoint, e.g. https://formspree.io/f/xxxxxxxx
+    # Leave empty to open the visitor's mail app instead.
+    form_endpoint: "https://formspree.io/f/mkjbgezk"
+    topics:
+      - "Just to get in touch"
+      - "Collaboration"
+      - "Other"
+
+# ---------------------------------------------------------------
+# Section titles
+# ---------------------------------------------------------------
+sections:
+  about_title: "About me"
+  news_title: "News & announcements"
+  earlier_label: "Earlier updates"
+  research_title: "Research"
+  research_subtitle: "Selected publications and projects"
+  research_more_label: "View all on Google Scholar"             # e.g. "View all on Google Scholar"
+  research_more_url: "https://scholar.google.com/citations?user=hgLBPRgAAAAJ&hl=de&oi=ao"
+  #research_more_url: "https://orcid.org/0000-0002-1819-6991"
+  services_title: "Services"
+  services_subtitle: "Available for selected projects"
+  services_intro: "Describe the kind of work you take on and who it is for."
+  services_button: "Discuss a project"
+  education_title: "Education"
+  experience_title: "Experience"
+  projects_title: "Projects"
+
+# ---------------------------------------------------------------
+# Markdown collections (one .md file per entry)
+# ---------------------------------------------------------------
+collections:
+  news:
+    output: false
+  publications:
+    output: false
+  services:
+    output: false
+  education:
+    output: false
+  experience:
+    output: false
+  projects:
+    output: false
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - vendor
+  - node_modules

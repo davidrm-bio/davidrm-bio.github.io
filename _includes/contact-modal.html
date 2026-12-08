@@ -1,0 +1,59 @@
+{% assign c = site.profile.contact %}
+{% assign p = site.profile %}
+<dialog class="contact" id="contact-dialog" aria-labelledby="contact-title">
+  <div class="contact-card">
+    <button class="contact-close" type="button" data-close-contact aria-label="Close">&times;</button>
+
+    <div class="contact-head">
+      {% if p.photo != blank %}<img class="avatar avatar-sm" src="{{ p.photo | relative_url }}" alt="" width="56" height="56">{% endif %}
+      <div>
+        <h2 id="contact-title">{{ c.heading | default: "Get in touch" }}</h2>
+        <p class="muted">{{ p.name }}{% if c.subheading != blank %} &middot; {{ c.subheading }}{% endif %}</p>
+      </div>
+    </div>
+    {% if c.status != blank %}<p class="status"><span class="dot" aria-hidden="true"></span>{{ c.status }}</p>{% endif %}
+
+    <form id="contact-form" data-endpoint="{{ c.form_endpoint }}" data-email="{{ c.email }}" novalidate>
+      <div class="field-row">
+        <label>First name
+          <input name="first_name" type="text" autocomplete="given-name" required>
+        </label>
+        <label>Last name
+          <input name="last_name" type="text" autocomplete="family-name" required>
+        </label>
+      </div>
+
+      <label>Email
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+
+      {% if c.topics.size > 0 %}
+      <label>Topic
+        <select name="service" required>
+          <option value="" selected disabled>Select a topic</option>
+          {% for t in c.topics %}<option>{{ t }}</option>{% endfor %}
+        </select>
+      </label>
+      {% endif %}
+
+      <label>Message
+        <textarea name="message" rows="5" required></textarea>
+      </label>
+
+      <label>Quick check: what is <span id="captcha-question"></span>?
+        <input id="captcha-answer" type="text" inputmode="numeric" autocomplete="off" required>
+      </label>
+
+      <!-- Honeypot: real visitors never see or fill this -->
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      <button class="btn btn-solid" type="submit">Send message</button>
+    </form>
+
+    <div class="contact-links">
+      {% for link in p.links %}{% if link.url != blank and link.label != 'Email' %}<a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>{% endif %}{% endfor %}
+      {% if c.email != blank %}<a href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}
+    </div>
+  </div>
+</dialog>

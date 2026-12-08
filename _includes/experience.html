@@ -1,0 +1,22 @@
+{% if site.experience.size > 0 %}
+<section class="section" id="experience">
+  <div class="wrap">
+    <h2>{{ site.sections.experience_title }}</h2>
+    <ul class="timeline">
+      {% for item in site.experience %}
+      <li>
+        <div class="logos">
+          {% if item.logo != blank %}<img src="{{ item.logo | relative_url }}" alt="" loading="lazy" width="48" height="48">{% endif %}
+        </div>
+        <div>
+          <h3>{{ item.organization }}</h3>
+          <p>{{ item.role }}</p>
+          <p class="period">{{ item.period }}</p>
+          {% if item.content != blank %}<div class="muted">{{ item.content | markdownify }}</div>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}

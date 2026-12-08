@@ -1,0 +1,70 @@
+{% assign p = site.profile %}
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="identity">
+        {% if p.photo != blank %}
+        <img class="avatar" src="{{ p.photo | relative_url }}" alt="{{ p.name }}" width="96" height="96">
+        {% endif %}
+        <div>
+          <p class="identity-name">{{ p.name }}</p>
+          {% if p.role != blank %}<p class="identity-role">{{ p.role }}</p>{% endif %}
+        </div>
+      </div>
+
+      <h1>{{ page.headline }}</h1>
+      <p class="lead">{{ page.intro }}</p>
+
+      <ul class="link-row">
+        {% if p.resume != blank %}
+        <li><a class="btn btn-solid" href="{{ p.resume | relative_url }}">Resume</a></li>
+        {% endif %}
+        {% for link in p.links %}
+          {% if link.url != blank %}
+          <li><a class="btn" href="{{ link.url }}"{% unless link.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>{{ link.label }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="terminal" id="portfolio-terminal"
+     data-host="{{ page.terminal_host | default: 'you@portfolio' | escape }}">
+  <div class="terminal-bar" aria-hidden="true">
+    <span></span><span></span><span></span>
+    <span class="terminal-title">portfolio — bash</span>
+  </div>
+
+  <div class="terminal-body">
+    <div class="terminal-output" id="terminal-output"
+         aria-live="polite">
+      <div class="terminal-result">
+===============================
+Welcome to my portfolio!
+===============================
+
+I am currently pursing a PhD in Bioinformatics at the Institute for Cardiovascular Regeneration at the Goethe University Frankfurt. 
+Type 'help' to explore.
+      </div>
+    </div>
+
+    <form class="terminal-line" id="terminal-form">
+      <span class="terminal-host" id="terminal-host">
+        {{ page.terminal_host | default: 'you@portfolio' }}
+      </span>
+      <span class="terminal-sign">$</span>
+      <input
+  id="terminal-input"
+  class="terminal-input"
+  type="text"
+  autocomplete="off"
+  autocapitalize="off"
+  spellcheck="false"
+  aria-label="Enter a terminal command"
+  autofocus
+>
+    </form>
+  </div>
+  <script src="{{ '/assets/js/terminal.js' | relative_url }}" defer></script>
+</div>
+  </div>
+</section>

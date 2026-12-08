@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% include hero.html %}
+
+{% if content != blank %}
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <h2>{{ site.sections.about_title }}</h2>
+    <div class="prose">{{ content }}</div>
+  </div>
+</section>
+{% endif %}
+
+{% include news.html %}
+{% include research.html %}
+{% include services.html %}
+{% include education.html %}
+{% include experience.html %}
+{% include projects.html %}

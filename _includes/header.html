@@ -1,0 +1,18 @@
+{% assign p = site.profile %}
+{% assign home = site.pages | where: "name", "index.md" | first %}
+{% assign root = '/' | relative_url %}
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ root }}">{{ p.name }}</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      {% if home.content != blank %}<a href="{{ root }}#about">About</a>{% endif %}
+      {% if site.news.size > 0 %}<a href="{{ root }}#news">Latest</a>{% endif %}
+      {% if site.publications.size > 0 %}<a href="{{ root }}#research">Research</a>{% endif %}
+      {% if site.services.size > 0 %}<a href="{{ root }}#services">Services</a>{% endif %}
+      {% if site.education.size > 0 %}<a href="{{ root }}#education">Education</a>{% endif %}
+      {% if site.experience.size > 0 %}<a href="{{ root }}#experience">Experience</a>{% endif %}
+      <button class="btn btn-small" type="button" data-open-contact>{{ home.button_label | default: "Contact" }}</button>
+    </nav>
+  </div>
+</header>

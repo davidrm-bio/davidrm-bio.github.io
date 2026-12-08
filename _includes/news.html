@@ -1,0 +1,64 @@
+
+{% assign latest = site.news | where_exp: "n", "n.earlier != true" %}
+{% assign earlier = site.news | where_exp: "n", "n.earlier == true" %}
+
+{% if site.news.size > 0 %}
+<section class="section" id="news">
+  <div class="wrap">
+
+    <h2>{{ site.sections.news_title }}</h2>
+
+    <!-- Latest news -->
+    {% if latest.size > 0 %}
+    <ol class="news-list">
+      {% for item in latest %}
+      <li>
+        <div class="news-meta">
+          <time>{{ item.date_label }}</time>
+          {% if item.tag != blank %}
+            <span class="tag">{{ item.tag }}</span>
+          {% endif %}
+        </div>
+
+        <div class="news-text">
+          {{ item.content | markdownify | remove: '<p>' | remove: '</p>' }}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+
+    <!-- Earlier updates, sorted chronologically -->
+    {% if earlier.size > 0 %}
+
+      {% assign month_order = "January February March April May June July August September October November December" | split: " " %}
+      {% assign earlier_sorted = earlier | sort: "year" | reverse %}
+      {% assign years = earlier_sorted | group_by: "year" %}
+
+      <details class="earlier">
+        <summary>{{ site.sections.earlier_label }}</summary>
+
+        {% for group in years %}
+          <h3>{{ group.name }}</h3>
+
+          <ul>
+            {% for month in month_order reversed %}
+              {% for it in group.items %}
+                {% if it.when == month %}
+                <li>
+                  <span class="when">{{ it.when }}</span>
+                  {{ it.content | markdownify | remove: '<p>' | remove: '</p>' }}
+                </li>
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+          </ul>
+
+        {% endfor %}
+      </details>
+
+    {% endif %}
+
+  </div>
+</section>
+{% endif %}

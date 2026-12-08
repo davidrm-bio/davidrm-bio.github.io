@@ -1,0 +1,24 @@
+{% if site.services.size > 0 %}
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>{{ site.sections.services_title }}</h2>
+        {% if site.sections.services_subtitle != blank %}<p class="section-sub">{{ site.sections.services_subtitle }}</p>{% endif %}
+      </div>
+      <button class="btn" type="button" data-open-contact>{{ site.sections.services_button | default: "Get in touch" }}</button>
+    </div>
+    {% if site.sections.services_intro != blank %}<p class="lead narrow">{{ site.sections.services_intro }}</p>{% endif %}
+
+    <div class="service-grid">
+      {% for item in site.services %}
+      <article class="service">
+        {% if item.icon != blank %}<span class="service-icon" aria-hidden="true">{{ item.icon }}</span>{% endif %}
+        <h3>{{ item.title }}</h3>
+        {{ item.content | markdownify }}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
